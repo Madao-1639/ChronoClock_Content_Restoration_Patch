@@ -6,7 +6,7 @@
 | 目录 / 文件 | 内容 | 来源（一次性预处理，产物归档于此） | 入库 |
 |---|---|---|---|
 | `jp_scripts/*.ps3` | **85 份**日文原档脚本（PS2A） | 从原版 `script.cpz` 解出 | 否 |
-| `trans/<脚本>.ps3.txt` | 译文表（按脚本切分：`偏移\|日文\|中文`），82 份 | 一次性对齐脚本（`tmp/preprocess/split_translation.py`） | **是** |
+| `trans/<脚本>.ps3.txt` | 译文表（按脚本切分：`偏移\|日文\|中文`），84 份 | 一次性对齐脚本（`tmp/preprocess/split_translation.py`） | **是** |
 | `trans/_substitutions.txt` | GBK 无法表示字符的替换表（人工维护） | — | **是** |
 | `trans/_conflicts.txt` / `_unmatched.txt` / `_normalized.txt` | 切分/对齐审计记录（unmatched 0 行；normalized 2 行；conflicts 为同一偏移多译的取舍记录） | — | **是** |
 | `trans/_overlong.txt` | 超长且无可改引用的行（仅出现这种情况时生成，当前不存在） | `build_scripts.py --report` | **是** |

@@ -24,7 +24,7 @@ Steam 版没有 `data/update` 槽位（原生 start.ps3 只注册 `data\\pack\\s
   所以 `data\\update\\` 里的文件优先于所有归档，找不到的再落回原生归档。
 
   为什么连脚本 slot 0 也占：`data\\update\\` 里放的是 jp 1.05 版的全套 85 份脚本
-  （含 82 份中文），比 Steam 版的 84 份多 `snhprev.ps3`，名字覆盖完整，不依赖
+  （除 `intcode.ps3` 无文本外均已中文），比 Steam 版的 84 份多 `snhprev.ps3`，名字覆盖完整，不依赖
   `script.cpz` 兜底。（若想保留兜底，可把原生 `script.cpz` 的注册槽改成 1。）
 
 为什么这样改而不是换 `script.cpz`

@@ -2,7 +2,7 @@
 
 交付槽 `data\\update\\` 被 `data/pack/start.ps3` 注册成脚本 slot 0 与图片 slot 0，
 这里放的都是**松散文件**，同名覆盖原生归档（原生 `data/pack/*.cpz` 一个字节都不动）：
-  - 85 份脚本：`patch/scripts/*.ps3`（`script/build_scripts.py` 产物；未译的 3 份回退 `resource/jp_scripts`）
+  - 85 份脚本：`patch/scripts/*.ps3`（`script/build_scripts.py` 产物；缺产物时回退 `resource/jp_scripts`）
   - 93 张中文界面图 PB3B：`resource/ui_pb3/*.pb3`
   - 326 个 Steam 版缺失素材：`resource/r18_missing/*`（323 个 `h_*.pb3` + 3 张小图）
 

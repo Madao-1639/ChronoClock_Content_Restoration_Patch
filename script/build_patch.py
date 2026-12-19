@@ -8,7 +8,7 @@
                               64 位系统取 cmvs64.exe；见 doc/restoration.md §3.5）
       font/*.ttf              随包字体，运行期 AddFontResourceEx(FR_PRIVATE) 注册
       data/pack/start.ps3     改过：注册 data\\update\\ 为脚本 slot 0 与图片 slot 0
-      data/update/*.ps3       85 份脚本（82 中文 + 3 未译 JP 原样）
+      data/update/*.ps3       85 份脚本（除 `intcode.ps3` 无文本外均已中文）
       data/update/*.pb3 等    326 个 Steam 版缺失素材（323 个 `h_*.pb3` + 3 图）
                               + 93 张中文界面图（预归档在 resource/ui_pb3/，PB3B）
 

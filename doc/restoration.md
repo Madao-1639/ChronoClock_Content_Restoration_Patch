@@ -25,7 +25,7 @@ SHA-256 `0d783440…` 闸门）：
    ```
 3. 插入点之后的全部跳转/分支目标按插入字节数修正（`script/build_start.py`）。
 
-结果：`data/update/` 的 85 份脚本（含 82 中文）与 326 个补充素材（323 个 `h_*.pb3` + 3 图）+
+结果：`data/update/` 的 85 份脚本（除 `intcode.ps3` 无文本外均已中文）与 326 个补充素材（323 个 `h_*.pb3` + 3 图）+
 93 张界面图优先命中（slot 0 首个命中即胜，机制见 `engine-mechanics.md` §3）；原 `script.cpz`
 未改也未再用。`resource/jp_scripts/start.ps3` 是 JP 1.05 的布局（`data\code\` 等，Steam 没有
 这些目录），不能拿来用。
@@ -118,7 +118,7 @@ Steam 64 位系统拉起原生 `cmvs64.exe`（PE32+，ImageBase `0x140000000`，
 
 `script/build_font.py` 以 `resource/font_src/SourceHanSansCN-{Medium,Bold}.otf` 为源，按
 `patch/scripts` 实际用字子集化为 TrueType（glyf），写 GBK 族名「思源黑体」，`OS/2` 补 Latin1
-码页位，`usWinAscent/Descent` 与 `hhea` 归一到 1em（880/-120），`fsType=0` (OFL)，当前 4937 字。
+码页位，`usWinAscent/Descent` 与 `hhea` 归一到 1em（880/-120），`fsType=0` (OFL)，当前 4921 字。
 四条硬性约束（TrueType 轮廓 / GBK 族名 / 显示名=CreateFontA 用名 / 1em 行框）见
 `engine-mechanics.md` §4.4。
 
@@ -142,10 +142,10 @@ Steam 64 位系统拉起原生 `cmvs64.exe`（PE32+，ImageBase `0x140000000`，
 
 ### 5.2 未译日文串也必须转成 GBK
 
-`resource/trans/` 未覆盖的串（`hscene`/`intcode`/`op` 与少量残余短句/标点，见 §10）编码必须是 GBK：
+`resource/trans/` 未覆盖的串（`intcode` 与少量纯标点/空白，见 §10.3）编码必须是 GBK：
 `decode(cp932)` → 代入 `resource/trans/_substitutions.txt`（`U+30FB ・→·`、`U+266A ♪→～`、
-`U+41F2→荚`）→ `encode(gbk)`；等长就地、变长同套重定位。当前实测 13 条转码、0 失败。
-字体子集随 `patch/scripts` 重建（当前 4937 字），漏字会空白/豆腐；重定位遗留的旧串仍为 SJIS 是兜底。
+`U+41F2→荚`）→ `encode(gbk)`；等长就地、变长同套重定位。当前实测 6 条转码、0 失败。
+字体子集随 `patch/scripts` 重建（当前 4921 字），漏字会空白/豆腐；重定位遗留的旧串仍为 SJIS 是兜底。
 
 ### 5.3 注音 `{base/読み}` 还原
 
@@ -258,15 +258,8 @@ slot 0 同名覆盖 `chip.cpz` 原图（原归档一字不动）。引擎不校�
 - **139**（`設定変更を反映してゲーム起動`，约 30 条）：启动时分辨率/主显示器/插值设置，Steam 直启不可及，保持日文；
 - **147**（`テキストデバッグ`，约 13 条）：文本调试对话框，正常游玩不可及，保持日文。
 
-### 10.3 脚本残余未译串：13 条（`build_scripts.py --report` 的「未译串转码 13 条」）
+### 10.3 脚本残余：仅剩 6 条纯标点/空白（`build_scripts.py --report` 的「未译串转码 6 条」）
 
-可读的 7 条短句/标题：
-- `hscene.ps3`：`- Ｈシーン -`
-- `intproc.ps3`：`幽霊？`、`　満？`
-- `omake.ps3`：`- ＥＴＣ鑑賞 -`、`- 音楽鑑賞 -`
-- `op.ps3`：`- オープニング -`
-- `snhdd01.ps3`：`Ｄ・Ｄの胸を支えるように手を伸ばす。`
-
-另 6 条为纯标点/空白（`intproc.ps3` 的 `？？？`/全角空白 2 条、`snhprev.ps3` 的 `「…………」`×4），
-SJIS→GBK 转码后显示一致，无需翻译。`snhprev.ps3` 616 条已补齐（14 原有 + 591 现译复用 + 3 并列取一 +
-8 新译）；其余 84 份脚本除上述 7 条外均已中文（`intcode.ps3` 无可译文本）。
+`intproc.ps3` 的 `？？？` 与全角空白 1 条、`snhprev.ps3` 的 `「…………」`×4，SJIS→GBK 转码后显示一致，无需翻译。
+可读文本已全部中文化（含 `hscene`/`omake`/`op`/`intproc` 的鉴赏与场景标题、`snhdd01` 的残余短句）；
+`snhprev.ps3` 616 条已补齐（14 原有 + 591 现译复用 + 3 并列取一 + 8 新译）；`intcode.ps3` 无可译文本。

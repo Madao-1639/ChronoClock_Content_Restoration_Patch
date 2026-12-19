@@ -25,7 +25,7 @@
 | 补丁点（32 位） | **118 处** = 扫描 40（双字节判定 8 对 16、标点禁则 16、`CreateFontA` charset 4、默认字体串 4）+ 显式 3（标题分隔符 `0x54A3A8`、字体对话框 pitch 过滤 `0x47B3F4`、对话框标题 `0x54A444`）+ `DIALOG_STRINGS` 33 处（RT_DIALOG UTF-16 等长替换）+ `STRING_GBK` 42 条（`.rdata` SJIS→GBK 原位覆写） |
 | 补丁点（64 位） | **132 处** = 数据/资源 81（同表：42 + 33 + 4 字体串 + 1 标题 + 1 分隔符）+ 代码 51（双字节 16 + 标点禁则 30（`mov r32,imm32` 形态）+ charset 4 + pitch 过滤 1） |
 | 版本闸门 | 构建期比对原生 exe 整文件 SHA-256（32 位 `8b17ea40…`、64 位 `927b0805…`）＋各自全部补丁点期望字节，任一不符即拒绝产出 |
-| 字体 | 随包思源黑体 CN（Medium+Bold，子集 4937 字，OFL），`AddFontResourceExA(FR_PRIVATE)` 注册。四条硬性要求（TrueType 轮廓、GBK 族名、族名＝`CreateFontA` 用名、垂直度量 1em）见 `doc/engine-mechanics.md` §4.4（实现见 `doc/restoration.md` §4）；`OS/2.ulCodePageRange1` 含 Latin1 位（否则 ANSI_CHARSET 枚举看不到） |
+| 字体 | 随包思源黑体 CN（Medium+Bold，子集 4921 字，OFL），`AddFontResourceExA(FR_PRIVATE)` 注册。四条硬性要求（TrueType 轮廓、GBK 族名、族名＝`CreateFontA` 用名、垂直度量 1em）见 `doc/engine-mechanics.md` §4.4（实现见 `doc/restoration.md` §4）；`OS/2.ulCodePageRange1` 含 Latin1 位（否则 ANSI_CHARSET 枚举看不到） |
 | 标题栏 | 标题**字符串**随 `start.ps3` 翻（`build_start.py` 把 `ChronoClock[ver.1.01e]` 就地改为 `柯罗的怀表[ver.1.01e]`）；标题拼接用的 `.rdata` 分隔符 `81 40`→`A1 A1` 仍需 exe 各 1 处补丁 |
 | 界面图 | 93 张已预处理为 PB3B 归档在 `resource/ui_pb3/`（全字面 531 MB；通道 B,G,R,A 原样、保留 alpha、BMP 一律顶向下、2 处烘字对调）→ `build_update.py` 复制进 `data/update/`（图片 slot 0） |
 | 注音 | 引擎有 ruby 通路：每份脚本 14 处 `0x114`（ruby on）+ `0x115/6/7`；JP 68 行/99 处 `{base/読み}`（译表侧 88 行含重复引用）已全部补回：`読み` 用日文原文不翻译、旁点 `・` 拆**一字一点** `{A/·}{B/·}`、**译者括注一个不删**（机制见 `doc/engine-mechanics.md` §5；还原规则见 `doc/restoration.md` §5.3） |
@@ -69,7 +69,7 @@ releases/   发布压缩包（不入库）
 
 - 所有脚本用相对项目根的路径，从项目根执行。
 - 预处理产物归档在 `resource/`，不再从头处理外部输入；对应的一次性脚本放 `tmp/preprocess/`，不入库。
-- 补丁自身文件**不放进 `data/`**：只有引擎会读的（`.ps3`、`.cpz`、`.pb3`）才进 `data/`，其余（exe、`font/`、日志）放游戏根。
+- 补丁自身文件**不放进 `data/`**：只有引擎会读的（`.ps3`、`.cpz`、`.pb3`）才进 `data/`，其余（exe、`font/`）放游戏根。发布版不写日志；调试构建的 `chronoclock_cn.log` 也只落游戏根。
 
 ### 4. 脚本开发规范
 
@@ -84,7 +84,7 @@ releases/   发布压缩包（不入库）
 - 中文文本一律 **GBK**：脚本 `text` 段、字体族名、写进 exe 的默认字体串、标题栏分隔符。**译表没覆盖的日文串也必须转成 GBK**（SJIS 字节在 GBK 引擎下会变成乱码）。
 - **日文按 `cp932` 解/编，不要用 `shift_jis`**：strict `shift_jis` 把 `0x8160` 解成 U+301C，而译表写的是 U+FF5E「～」，会让所有含波浪线的行静默对不上（`doc/lessons-learned.md` §1）。
 - GBK 表示不了的字符（如 U+266A ♪）必须在 `resource/trans/_substitutions.txt` 里给出替代写法，构建期替换并记账。
-- 日志 `chronoclock_cn.log` 是 GBK，键值用 `\t` 分隔；控制台看是乱码属正常。运行期**不要**用 `printf` 到 stdout（Steam 直启没有控制台）。
+- 发布版不含日志功能：`exe/section.c` / `section64.c` 的日志代码在 `#ifdef CNPATCH_DEBUG` 内，只在 `--debug` 调试构建时生效，发布产物里连日志字符串都没有。调试构建的 `chronoclock_cn.log` 是 GBK、键值用 `\t` 分隔。发布版运行期**不要**用 `printf` 到 stdout（Steam 直启没有控制台）。
 - 二进制补丁脚本一律 `128` 列内、注释写「期望字节 + 目标字节 + 为什么」。
 
 ### 6. Commit message
