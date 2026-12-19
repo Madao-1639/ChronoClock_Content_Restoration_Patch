@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+
+# 构建/预处理临时（不入库）
+tmp/
+# 原生文件备份（cmvs32.exe / cmvs64.exe / start.ps3，不入库）
+/backup/
+resource/*
+!resource/README.md
+!resource/trans/
+!resource/trans/**
+# 截断清单是构建产物，不是人工成果
+resource/trans/_truncated.txt
+
+/patch/
+releases/
+
+*.local.*
